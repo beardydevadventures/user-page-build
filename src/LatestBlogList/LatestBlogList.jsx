@@ -22,7 +22,14 @@ class LatestBlogList extends React.Component {
 
     componentDidMount() {
         fetch("https://matthewaisthorpe.com.au/wp-json/wp/v2/posts?per_page=5")
-            .then(res => res.json())
+            .then(res => {
+                if (!res.ok) throw new Error("Blog request failed");
+                return res.json();
+            })
+            .then(result => {
+                if (!Array.isArray(result)) throw new Error("Unexpected blog post list");
+                return result;
+            })
             .then(
                 (result) => {
                     this.setState({
@@ -42,7 +49,7 @@ class LatestBlogList extends React.Component {
     render() {
         const { error, isLoaded, items } = this.state;
         if (error) {
-            console.log("Error: " + error.message);
+            return <Typography role="status">Latest blog posts are temporarily unavailable.</Typography>;
         } else if (!isLoaded) {
             return <LinearProgress />;
         } else {
