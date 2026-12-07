@@ -21,17 +21,15 @@ class GitRepoList extends React.Component {
     }
 
     componentDidMount() {
-        const headers = new Headers();
-        headers.append('Authorization', 'Basic bWF0dHlhY2U6NTIyMWFkN2Y5OTk3MWU0MWZmMGJkNTI5ODQwZWMzMTgzNzA0NzJlMA==');
-        headers.append('User-Agent', ': user-page-app');
-
-        const init = {
-            method: 'GET',
-            headers
-        }
-
-        fetch("https://api.github.com/users/mattaisthorpe/repos?sort=updated", init)
-            .then(res => res.json())
+        fetch("https://api.github.com/users/beardydevadventures/repos?sort=updated")
+            .then(res => {
+                if (!res.ok) throw new Error("GitHub request failed");
+                return res.json();
+            })
+            .then(result => {
+                if (!Array.isArray(result)) throw new Error("Unexpected repository list");
+                return result;
+            })
             .then(
                 (result) => {
                     this.setState({
@@ -51,7 +49,7 @@ class GitRepoList extends React.Component {
     render() {
         const { error, isLoaded, items } = this.state;
         if (error) {
-            console.log("Error: " + error.message);
+            return <Typography role="status">Public repositories are temporarily unavailable.</Typography>;
         } else if (!isLoaded) {
             return <LinearProgress />;
         } else {
