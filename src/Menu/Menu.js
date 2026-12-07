@@ -48,7 +48,7 @@ const Menu = ({ onToggleDark }) => {
 
     const handleChange = (event) => {
         onToggleDark();
-        setState({ ...state, ['checked']: event.target.checked });
+        setState({ ...state, checked: event.target.checked });
     };
 
     const toggleDrawer = (open) => (event) => {
@@ -56,7 +56,7 @@ const Menu = ({ onToggleDark }) => {
             return;
         }
 
-        setState({ ...state, ['left']: open });
+        setState({ ...state, left: open });
     };
 
     return (
